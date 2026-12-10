@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Bonnies"
-run/main_scene="uid://c33vrsapuv0d6"
+run/main_scene="uid://l1d3606mjsk8"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
