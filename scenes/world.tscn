@@ -1,8 +1,9 @@
 [gd_scene format=4 uid="uid://l1d3606mjsk8"]
 
-[ext_resource type="PackedScene" uid="uid://c33vrsapuv0d6" path="res://scenes/player.tscn" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://c33vrsapuv0d6" path="res://scenes/entities/player.tscn" id="1_nnsk1"]
 [ext_resource type="TileSet" uid="uid://bnk28mfo3u8vs" path="res://assets/background.tres" id="1_rwgxs"]
-[ext_resource type="PackedScene" uid="uid://bvl2u8fovqt04" path="res://scenes/toad.tscn" id="3_4wyf3"]
+[ext_resource type="Script" uid="uid://bs5ee50ji0tvs" path="res://scripts/Actors/Spawner.cs" id="2_k0juu"]
+[ext_resource type="PackedScene" uid="uid://bvl2u8fovqt04" path="res://scenes/entities/toad.tscn" id="3_4wyf3"]
 
 [node name="World" type="Node2D" unique_id=121095383]
 
@@ -15,13 +16,12 @@ collision_enabled = false
 tile_map_data = PackedByteArray("AAD7//z/AQANAAQAAAD7//3/AQANAAUAAAD7//7/AQANAAYAAAD8//7/AQAPAAYAAAD8//z/AQAPAAYAAAA=")
 tile_set = ExtResource("1_rwgxs")
 
+[node name="Spawner" type="Marker2D" parent="foreground" unique_id=244604165]
+script = ExtResource("2_k0juu")
+Target = ExtResource("3_4wyf3")
+FrequencySeconds = 2.0
+metadata/_custom_type_script = "uid://bs5ee50ji0tvs"
+
 [node name="player" parent="." unique_id=401392475 instance=ExtResource("1_nnsk1")]
 
-[node name="Toad" parent="." unique_id=536945707 instance=ExtResource("3_4wyf3")]
-position = Vector2(679, 218)
-
-[node name="Toad2" parent="." unique_id=876886482 instance=ExtResource("3_4wyf3")]
-position = Vector2(-200, -123)
-
-[node name="Toad3" parent="." unique_id=1693812670 instance=ExtResource("3_4wyf3")]
-position = Vector2(390, -220)
+[node name="entities" type="Node2D" parent="." unique_id=1510442791 groups=["spawn_layer"]]

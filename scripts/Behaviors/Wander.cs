@@ -4,7 +4,7 @@ using Godot;
 namespace Bonnies.scripts.Behaviors;
 
 [GlobalClass]
-public partial class RandomMovement : Node
+public partial class Wander : Node
 {
     [ExportGroup("Movement")]
     [Export] public float Speed { get; set; } = 100f;
@@ -17,7 +17,7 @@ public partial class RandomMovement : Node
     private Vector2 _direction;
     public override void _Ready()
     {
-        _body = GetParentOrNull<CharacterBody2D>() ??  throw new NullReferenceException($"{Name}: Parent should be a CharacterBody2D.");
+        _body = GetParentOrNull<CharacterBody2D>() ?? throw new NullReferenceException($"{Name}: Parent should be a CharacterBody2D.");
         _rng.Randomize();
     }
 

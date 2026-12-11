@@ -4,7 +4,7 @@ using Godot;
 namespace Bonnies.scripts.Behaviors;
 
 [GlobalClass]
-public partial class AnimatedMovement : Node
+public partial class Jiggle : Node
 {
 	[Export] public Sprite2D Target { get; set; }
 
