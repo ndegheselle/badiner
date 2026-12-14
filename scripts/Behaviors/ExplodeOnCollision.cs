@@ -6,20 +6,34 @@ namespace Bonnies.scripts.Behaviors;
 [GlobalClass]
 public partial class ExplodeOnCollision : Node
 {
-    private CharacterBody2D _body;
+    [Export] public WanderMover Mover;
+    [Export] public CharacterBody2D Body { get; set; }
+    [Export] public PackedScene ExplosionScene { get; set; }
+
+    private bool _exploded = false;
     public override void _Ready()
     {
-        _body = GetParentOrNull<CharacterBody2D>() ?? throw new NullReferenceException($"{Name}: Parent should be a CharacterBody2D.");
+        Body ??= GetParent<CharacterBody2D>();
+        Mover.Collided += MoverOnCollided;
     }
-    
-    public override void _PhysicsProcess(double delta)
+
+    private void MoverOnCollided()
     {
-        if (_body.GetSlideCollisionCount() > 0)
-            Explode();
+        Explode();
     }
 
     private void Explode()
     {
-        _body.QueueFree();
+        if (_exploded) return;
+        _exploded = true;
+
+        if (ExplosionScene != null)
+        {
+            var explosion = ExplosionScene.Instantiate<Node2D>();
+            explosion.GlobalPosition = Body.GlobalPosition;
+            Body.GetParent().AddChild(explosion);
+        }
+        
+        Body.QueueFree();
     }
 }

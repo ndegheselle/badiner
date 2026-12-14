@@ -4,20 +4,23 @@ using Godot;
 namespace Bonnies.scripts.Behaviors;
 
 [GlobalClass]
-public partial class Wander : Node
+public partial class WanderMover : Node
 {
+    [Signal] public delegate void CollidedEventHandler();
+            
+    [Export] public CharacterBody2D Body { get; set; }
+
     [ExportGroup("Movement")]
     [Export] public float Speed { get; set; } = 100f;
     [Export] public float MinWalkTime { get; set; } = 0.5f;
     [Export] public float MaxWalkTime { get; set; } = 2f;
-    
+
     private float _timer;
     private readonly RandomNumberGenerator _rng = new();
-    private CharacterBody2D _body;
     private Vector2 _direction;
     public override void _Ready()
     {
-        _body = GetParentOrNull<CharacterBody2D>() ?? throw new NullReferenceException($"{Name}: Parent should be a CharacterBody2D.");
+        Body ??= GetParent<CharacterBody2D>();
         _rng.Randomize();
     }
 
@@ -28,11 +31,12 @@ public partial class Wander : Node
             StartWalking();
         
         
-        _body.Velocity = _direction * Speed;
-        _body.MoveAndSlide();
-        
-        if (_body.GetSlideCollisionCount() > 0)
+        Body.Velocity = _direction * Speed;
+        if (Body.MoveAndSlide())
+        {
             ResetTimer();
+            EmitSignal(SignalName.Collided);
+        }
     }
     
     private void StartWalking()
