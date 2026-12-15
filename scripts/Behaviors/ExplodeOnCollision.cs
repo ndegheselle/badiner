@@ -22,7 +22,7 @@ public partial class ExplodeOnCollision : Node
         Explode();
     }
 
-    private void Explode()
+    public void Explode()
     {
         if (_exploded) return;
         _exploded = true;
