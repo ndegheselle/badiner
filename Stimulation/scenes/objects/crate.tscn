@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://kjmv87co54e3"]
+
+[ext_resource type="Material" uid="uid://mjgptewubad8" path="res://materials/crate.tres" id="1_b66cd"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_gmi0v"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_elqb8"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[node name="crate" type="StaticBody3D" unique_id=98828650]
+
+[node name="mesh" type="MeshInstance3D" parent="." unique_id=1121116842]
+material_override = ExtResource("1_b66cd")
+mesh = SubResource("BoxMesh_gmi0v")
+
+[node name="collision" type="CollisionShape3D" parent="." unique_id=1927690003]
+shape = SubResource("ConcavePolygonShape3D_elqb8")

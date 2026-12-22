@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c155atehgi5hp"]
+
+[ext_resource type="PackedScene" uid="uid://kjmv87co54e3" path="res://scenes/objects/crate.tscn" id="1_o5qli"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_gmi0v"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_qnwvq"]
+data = PackedVector3Array(1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, -1, 0, -1, 1, 0, -1)
+
+[node name="Main" type="Node2D" unique_id=1189059429]
+
+[node name="crate" parent="." unique_id=98828650 instance=ExtResource("1_o5qli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9809256, 0.5, 3.7137156)
+
+[node name="floor" type="StaticBody3D" parent="." unique_id=1239420747]
+
+[node name="mesh" type="MeshInstance3D" parent="floor" unique_id=1337588543]
+transform = Transform3D(29.999998, 0, 0, 0, 29.999998, 0, 0, 0, 29.999998, 0, 0, 0)
+mesh = SubResource("PlaneMesh_gmi0v")
+
+[node name="collision" type="CollisionShape3D" parent="floor" unique_id=684863915]
+transform = Transform3D(29.999998, 0, 0, 0, 29.999998, 0, 0, 0, 29.999998, 0, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_qnwvq")

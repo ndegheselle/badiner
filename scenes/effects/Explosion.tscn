@@ -1,9 +1,0 @@
-[gd_scene format=3 uid="uid://dmajcyup04igt"]
-
-[ext_resource type="Texture2D" uid="uid://cq3uim0bj5rhn" path="res://assets/sprites/explosion.png" id="1_8y2n5"]
-[ext_resource type="Script" uid="uid://qfo6mvixurw6" path="res://scripts/Effects/Explosion.cs" id="2_gwe4o"]
-
-[node name="Explosion" type="Sprite2D" unique_id=391895692]
-scale = Vector2(0.35, 0.35)
-texture = ExtResource("1_8y2n5")
-script = ExtResource("2_gwe4o")
