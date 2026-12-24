@@ -6,11 +6,23 @@
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_gmi0v"]
 
-[node name="player" type="CharacterBody3D" unique_id=2063511662]
+[sub_resource type="CylinderMesh" id="CylinderMesh_ucweq"]
+top_radius = 0.0
+height = 1.0
+
+[node name="player" type="CharacterBody3D" unique_id=2063511662 node_paths=PackedStringArray("_visual")]
 script = ExtResource("1_ucweq")
+_visual = NodePath("visual")
 
 [node name="collision" type="CollisionShape3D" parent="." unique_id=1039007890]
 shape = SubResource("CapsuleShape3D_gmi0v")
 
-[node name="mesh" type="MeshInstance3D" parent="." unique_id=1308976610]
+[node name="camera" type="Camera3D" parent="." unique_id=409118494]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 20, 10)
+
+[node name="visual" type="MeshInstance3D" parent="." unique_id=728506276]
 mesh = SubResource("CapsuleMesh_gmi0v")
+
+[node name="facing_direction" type="MeshInstance3D" parent="visual" unique_id=2118951765]
+transform = Transform3D(0.5, 0, 0, 0, -2.1855694e-08, -0.5, 0, 0.5, -2.1855694e-08, 0, 0, 1)
+mesh = SubResource("CylinderMesh_ucweq")

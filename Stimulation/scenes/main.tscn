@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c155atehgi5hp"]
 
 [ext_resource type="PackedScene" uid="uid://kjmv87co54e3" path="res://scenes/objects/crate.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://bfuf28qanomdj" path="res://scenes/entities/player.tscn" id="2_0wfyh"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_gmi0v"]
 
@@ -21,3 +22,10 @@ mesh = SubResource("PlaneMesh_gmi0v")
 [node name="collision" type="CollisionShape3D" parent="floor" unique_id=684863915]
 transform = Transform3D(29.999998, 0, 0, 0, 29.999998, 0, 0, 0, 29.999998, 0, 0, 0)
 shape = SubResource("ConcavePolygonShape3D_qnwvq")
+
+[node name="player" parent="." unique_id=2063511662 instance=ExtResource("2_0wfyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1573207477]
+transform = Transform3D(0.7071068, -0.5, 0.5, 0, 0.70710677, 0.70710677, -0.7071068, -0.5, 0.5, 16.09217, 13.315063, 10.234057)
+shadow_enabled = true
